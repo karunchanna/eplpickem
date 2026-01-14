@@ -204,6 +204,7 @@
         // Game state
         let board = ['', '', '', '', '', '', '', '', ''];
         let currentPlayer = 'X';
+        let startingPlayer = 'X';
         let gameActive = true;
         let scores = { X: 0, O: 0 };
 
@@ -328,7 +329,9 @@
         // Start new game (keeps scores)
         function startNewGame() {
             board = ['', '', '', '', '', '', '', '', ''];
-            currentPlayer = 'X';
+            // Alternate starting player
+            startingPlayer = startingPlayer === 'X' ? 'O' : 'X';
+            currentPlayer = startingPlayer;
             gameActive = true;
 
             cells.forEach(cell => {
@@ -344,6 +347,8 @@
         function resetScores() {
             scores = { X: 0, O: 0 };
             updateScoreDisplay();
+            // Reset starting player to X (startNewGame will toggle to X)
+            startingPlayer = 'O';
             startNewGame();
         }
 
