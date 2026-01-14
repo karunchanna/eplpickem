@@ -206,6 +206,7 @@
         let currentPlayer = 'X';
         let startingPlayer = 'X';
         let gameActive = true;
+        let gameEnded = false;
         let scores = { X: 0, O: 0 };
 
         // Winning combinations
@@ -288,6 +289,7 @@
         // Handle win
         function handleWin(result) {
             gameActive = false;
+            gameEnded = true;
             scores[result.winner]++;
             updateScoreDisplay();
             updateStatus(`Player ${result.winner} wins!`);
@@ -301,6 +303,7 @@
         // Handle draw
         function handleDraw() {
             gameActive = false;
+            gameEnded = true;
             updateStatus("It's a draw!");
         }
 
@@ -329,10 +332,13 @@
         // Start new game (keeps scores)
         function startNewGame() {
             board = ['', '', '', '', '', '', '', '', ''];
-            // Alternate starting player
-            startingPlayer = startingPlayer === 'X' ? 'O' : 'X';
+            // Only alternate starting player if a game was completed
+            if (gameEnded) {
+                startingPlayer = startingPlayer === 'X' ? 'O' : 'X';
+            }
             currentPlayer = startingPlayer;
             gameActive = true;
+            gameEnded = false;
 
             cells.forEach(cell => {
                 cell.textContent = '';
@@ -347,8 +353,9 @@
         function resetScores() {
             scores = { X: 0, O: 0 };
             updateScoreDisplay();
-            // Reset starting player to X (startNewGame will toggle to X)
-            startingPlayer = 'O';
+            // Reset to start fresh with X
+            startingPlayer = 'X';
+            gameEnded = false;
             startNewGame();
         }
 
